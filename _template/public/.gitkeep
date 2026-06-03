@@ -1,0 +1,7 @@
+# 公网抓取缓存
+# 每个文件首行注明：
+#   source: <URL>
+#   as of: YYYY-MM-DD
+# 由 WebFetch / general-purpose 子代理写入。
+#
+# 注意：此目录被 .gitignore 屏蔽，不会被 commit。

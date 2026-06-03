@@ -1,0 +1,27 @@
+# 永远不要 commit 客户/标的非公开资料
+**/private/*
+!**/private/.gitkeep
+
+# 不 commit 生成的草稿
+**/output/*
+!**/output/.gitkeep
+
+# 不 commit 公网抓取缓存（每个项目自己重抓）
+**/public/*
+!**/public/.gitkeep
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python / Node 临时
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.local

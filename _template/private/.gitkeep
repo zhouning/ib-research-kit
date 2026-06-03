@@ -1,0 +1,5 @@
+# 本目录用于客户 / 标的非公开资料
+# 支持 PDF / XLSX / DOCX / MD / TXT
+# 命名建议：YYYYMMDD_来源_文档名.ext
+#
+# 注意：此目录被 .gitignore 屏蔽，不会被 commit。
