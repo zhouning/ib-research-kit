@@ -1,0 +1,102 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # 每天凌晨 03:17 UTC 跑一次，提早发现上游改名
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  shell-lint:
+    name: Lint installer scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run shellcheck on install.sh
+        uses: ludeeus/action-shellcheck@master
+        with:
+          severity: warning
+          scandir: '.'
+          additional_files: 'install.sh'
+
+  upstream-plugin-check:
+    name: Verify upstream plugins still exist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Anthropic financial-services marketplace.json
+        run: |
+          curl -fsSL \
+            https://raw.githubusercontent.com/anthropics/financial-services/main/.claude-plugin/marketplace.json \
+            -o /tmp/marketplace.json
+          test -s /tmp/marketplace.json
+
+      - name: Assert all 4 plugins we install are still listed
+        run: |
+          REQUIRED=(financial-analysis market-researcher equity-research investment-banking)
+          missing=()
+          for p in "${REQUIRED[@]}"; do
+            if ! jq -e --arg p "$p" '.plugins[] | select(.name == $p)' /tmp/marketplace.json >/dev/null; then
+              missing+=("$p")
+            fi
+          done
+          if (( ${#missing[@]} > 0 )); then
+            echo "::error::Upstream marketplace no longer lists: ${missing[*]}"
+            echo "Update install.sh / install.ps1 / docs/04-skills-map.md before this CI passes."
+            exit 1
+          fi
+          echo "All 4 required plugins present in upstream marketplace."
+
+      - name: Assert install.sh references the same 4 plugins
+        run: |
+          REQUIRED=(financial-analysis market-researcher equity-research investment-banking)
+          for p in "${REQUIRED[@]}"; do
+            if ! grep -qE "^  $p$" install.sh; then
+              echo "::error::install.sh PLUGINS array is missing $p"
+              exit 1
+            fi
+            if ! grep -qE "\"$p\"" install.ps1; then
+              echo "::error::install.ps1 \$Plugins array is missing $p"
+              exit 1
+            fi
+          done
+          echo "install.sh and install.ps1 list the same 4 plugins."
+
+  template-sanity:
+    name: Template skeleton sanity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Required files exist
+        run: |
+          set -e
+          test -f _template/CLAUDE.md
+          test -f _template/README.md
+          test -f _template/template/report.md
+          test -f _template/private/.gitkeep
+          test -f _template/public/.gitkeep
+          test -f _template/output/.gitkeep
+          echo "Template skeleton intact."
+
+      - name: CLAUDE.md still bans WebSearch on private/
+        run: |
+          if ! grep -q 'WebSearch' _template/CLAUDE.md; then
+            echo "::error::Privacy guardrail wording removed from _template/CLAUDE.md"
+            exit 1
+          fi
+          echo "Privacy guardrail wording present."
+
+      - name: .gitignore still blocks private/
+        run: |
+          if ! grep -qE '^\*\*/private/\*' .gitignore; then
+            echo "::error::.gitignore no longer blocks **/private/*"
+            exit 1
+          fi
+          echo ".gitignore still blocks **/private/*"

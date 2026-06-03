@@ -1,10 +1,35 @@
 # ib-research-kit
 
+[![ci](https://github.com/zhouning/ib-research-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/zhouning/ib-research-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > 投行 / 行业研究 写报告工具包：基于 Anthropic 官方 [Claude Code](https://docs.claude.com/en/docs/claude-code) +
 > [financial-services](https://github.com/anthropics/financial-services) plugin 套件，
 > 处理"非公开资料包 + 公网信息"混合写报告的场景。
 >
 > 适合：投行行研、卖方研究、PE/VC 尽调、企业战略部门；不要求软件背景。
+
+[English](README.en.md) · 中文
+
+```
+   ┌─────────────────┐    ┌─────────────────┐
+   │  private/       │    │  public/        │
+   │  非公开资料包   │    │  公网信息       │
+   │  PDF/xlsx/docx  │    │  WebSearch 抓取 │
+   └────────┬────────┘    └────────┬────────┘
+            │ Read 工具            │ WebSearch / WebFetch
+            ▼                      ▼
+     Explore 子代理          general-purpose 子代理
+     (无 Web 工具)           (无 private/ 路径)
+            │                      │
+            └─────────┬────────────┘
+                      ▼
+              Claude 主代理（编排）
+                      │
+                      ▼
+         template/report.md  ──填充──▶  output/draft-vN.md
+         {{私.X.Y}} / {{公.X.Y}}        自动回填来源
+```
 
 [English](README.en.md) · 中文
 

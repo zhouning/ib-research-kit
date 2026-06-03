@@ -1,0 +1,37 @@
+name: Feature / 改进建议
+description: 想加一个 skill / 模板字段 / 文档章节
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: pain
+    attributes:
+      label: 你目前在哪个环节被卡住 / 不顺手？
+      placeholder: |
+        例：写到行业政策章节时，发现 sector-overview skill 没有针对中国监管政策的字段，
+        每次都要手动加。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的功能 / 改法
+      placeholder: |
+        例：在 _template/template/report.md 里加一个 {{公.政策.境内监管}} 字段，
+        让 sector-overview 自动检索 [国家网信办 / 工信部] 文件。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 范围 / Scope
+      options:
+        - 仅文档调整
+        - 模板 / 提示词调整
+        - 安装脚本调整
+        - 加一个新的 skill / agent（需上游或自写）
+        - 不确定
+    validations:
+      required: true

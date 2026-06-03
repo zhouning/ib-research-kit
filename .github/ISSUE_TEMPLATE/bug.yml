@@ -1,0 +1,73 @@
+name: Bug report / 报错反馈
+description: Something didn't work / 哪里跑不通
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量填全下面字段，方便我们复现。
+        Thanks. Filling all fields helps us reproduce.
+
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统 / OS
+      placeholder: "macOS 15.4 / Windows 11 23H2 / Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: input
+    id: claude-version
+    attributes:
+      label: Claude Code 版本 (claude --version)
+      placeholder: "claude 1.x.x"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 卡在哪一步 / Which step failed
+      options:
+        - Step 1 — 装 Claude Code 本身
+        - Step 2 — git clone / 下载 ZIP
+        - Step 3 — bash install.sh / install.ps1
+        - 起新项目（cp _template）
+        - 进入 claude 后调 skill
+        - 写报告中（具体描述）
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: 你跑的命令 / Command you ran
+      render: shell
+      placeholder: |
+        bash install.sh
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: 完整报错输出 / Full error output
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 其他背景 / Anything else
+      placeholder: "国内网络 + 是否配代理；是否走 SSH；私域资料类型；……"
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已检查，本 issue 中**未粘贴任何客户/标的非公开信息**（资料包内容、内部代号、未公开数字）
+          required: true

@@ -1,5 +1,8 @@
 # ib-research-kit
 
+[![ci](https://github.com/zhouning/ib-research-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/zhouning/ib-research-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > Investment-banking / equity-research report kit, built on Anthropic's
 > [Claude Code](https://docs.claude.com/en/docs/claude-code) +
 > [financial-services](https://github.com/anthropics/financial-services) plugin suite.
@@ -9,6 +12,26 @@
 > No software background required.
 
 [中文](README.md) · English
+
+```
+   ┌─────────────────┐    ┌─────────────────┐
+   │  private/       │    │  public/        │
+   │  client docs    │    │  web intel      │
+   │  PDF/xlsx/docx  │    │  WebSearch dump │
+   └────────┬────────┘    └────────┬────────┘
+            │ Read tool            │ WebSearch / WebFetch
+            ▼                      ▼
+     Explore subagent        general-purpose subagent
+     (no Web tools)          (no private/ access)
+            │                      │
+            └─────────┬────────────┘
+                      ▼
+            Claude main agent (orchestrator)
+                      │
+                      ▼
+         template/report.md  ──fill──▶  output/draft-vN.md
+         {{私.X.Y}} / {{公.X.Y}}        provenance back-filled
+```
 
 ## Why
 
